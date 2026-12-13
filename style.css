@@ -51,6 +51,38 @@ dialog p{white-space:pre-line;color:#58514e;margin:12px 0 18px;line-height:1.8;o
 #busy div,#toast{padding:16px 24px;border-radius:18px;background:#262526;color:white}
 #busy div{display:flex;align-items:center;gap:14px;max-width:90%}#busy i{width:20px;height:20px;border:2px solid white;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+#newFolder{border:1px solid #dfd9d2;border-radius:28px;background:white;padding:0 18px;min-height:50px}
+#folders{display:flex;position:sticky;top:0;z-index:4;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;margin:20px -5px 0;padding:calc(13px + env(safe-area-inset-top)) 5px 14px;background:#faf9f6;scrollbar-width:none;border-bottom:1px solid var(--line)}
+#folders::-webkit-scrollbar{display:none}
+#folders button{flex:none;gap:13px;justify-content:flex-start;border:1px solid #e8e2db;background:#fff;border-radius:17px;min-width:142px;padding:11px 16px;text-align:left}
+#folders button[aria-pressed=true]{border-color:#f1a078;background:#ffebdd;color:#993618}
+#folders span{display:grid;line-height:1.45;gap:3px}
+#folders b{max-width:9em;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#folders small{font-size:13px}
+#folders i{width:32px;height:22px;background:#ff824e;border-radius:4px 6px 6px 6px;position:relative;margin-top:4px;box-shadow:0 -4px #ffc092}
+#folders i:before{content:"";position:absolute;width:15px;height:6px;top:-7px;background:#ffc092;border-radius:4px 5px 0 0}
+#folders .trayIcon{box-shadow:none;border:2px solid currentColor;background:none;clip-path:polygon(14% 0,86% 0,100% 60%,100% 100%,0 100%,0 60%);border-radius:4px;height:23px;width:28px;margin:0}
+#folders .trayIcon:before{inset:9px 0 auto;width:auto;height:3px;background:currentColor}
+#folders .gridIcon{width:11px;height:11px;border-radius:3px;background:#8c7c72;box-shadow:14px 0 #8c7c72,0 14px #8c7c72,14px 14px #8c7c72;margin:-14px 14px 0 0}
+#folders .gridIcon:before{display:none}
+#folders:not([hidden])+#sortBar{margin-top:14px}
+#sortBar h2,.groupLabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#folderMenu{background:#eeeae5;min-height:40px;padding:0 10px}
+#order,#folderMenu{flex-shrink:0}
+#dragTip{margin:-9px 0 20px;color:var(--muted);font-size:14px}
+.groupLabel{display:block;margin-top:2px;color:#ae431e}
+.emptyGroup{grid-column:1/-1;background:white;border:1px dashed #dfd8d2;color:var(--muted);text-align:center;border-radius:16px;padding:28px 12px}
+.emptyGroup button{color:#bd3f1d;margin-top:6px;background:#fff3e9}
+.movable,.movable *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.lifting,.card button.lifting:active{opacity:.35}
+.organizing #folders button.dropOver{background:#ffe0c5;outline:3px solid #ef582f;transform:translateY(-2px)}
+.organizing #folders{box-shadow:0 12px 15px -15px #55362988}
+#dragBook{position:fixed;pointer-events:none;z-index:60;left:0;top:0;will-change:transform}
+#dragBook img{position:absolute;width:80px;height:110px;object-fit:cover;left:-40px;top:-95px;border-radius:9px;border:2px solid #fff;box-shadow:0 8px 20px #1a151450;transform:rotate(-8deg)}
+#dragBook span{position:absolute;left:0;transform:translateX(-50%);top:28px;padding:6px 14px;color:white;background:#272322;border-radius:24px;font-size:14px;white-space:nowrap;max-width:210px;overflow:hidden;text-overflow:ellipsis}
+#content button,#modal h2{overflow-wrap:anywhere}
+@media(max-width:720px){#newFolder{padding:0 10px;min-height:44px}#newFolder span{display:none}#folders button{min-width:114px;padding:10px 12px;gap:10px}#folders b{max-width:7em;font-size:15px}#folders{gap:9px}}
+@media(max-width:410px){.wrap>.heading:first-child{gap:5px}#searchBtn,#newFolder{width:40px;min-width:40px}.wrap>.heading:first-child h1{font-size:20px}#topAdd svg{display:none}}
 #toast{bottom:14%;left:50%;transform:translateX(-50%);width:max-content;max-width:88%;pointer-events:none}
 #reader,#view{position:fixed;inset:0;background:#151517;color:white;height:100dvh;user-select:none;-webkit-user-select:none}
 #view{overflow:auto;touch-action:pan-x pan-y;overscroll-behavior:none;overflow-anchor:none;scrollbar-width:none}

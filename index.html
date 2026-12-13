@@ -11,6 +11,7 @@
 <div class="wrap">
 <div class="heading"><h1>我的书架</h1><small id="count"></small><div class="spacer"></div>
 <button id="searchBtn" data-icon="search" aria-label="搜索" hidden></button>
+<button id="newFolder" data-icon="folder" aria-label="新建文件夹"><span>新建文件夹</span></button>
 <button class="primary import" id="topAdd" data-icon="plus" hidden>导入 PDF</button></div>
 <input type="search" id="search" placeholder="输入漫画名称" hidden>
 <section id="hero">
@@ -22,7 +23,9 @@
 <button id="sample" data-icon="book">试读示例</button></div>
 </section>
 <section id="resume" hidden></section>
-<div class="heading secondary" id="sortBar" hidden><h2>全部漫画</h2><div class="spacer"></div><button id="order" data-icon="sort">最近阅读</button></div>
+<nav id="folders" aria-label="漫画文件夹" hidden></nav>
+<div class="heading secondary" id="sortBar" hidden><h2>全部漫画</h2><button id="folderMenu" aria-label="管理当前文件夹" hidden>•••</button><div class="spacer"></div><button id="order" data-icon="sort">最近阅读</button></div>
+<p id="dragTip" hidden>长按漫画封面，拖到上方文件夹中松手</p>
 <section id="books"></section>
 <section id="tutorial"><h2>使用指南</h2><div class="tips">
 <button id="install" data-icon="tablet"><b>装到主屏幕</b><span>在 iPad 上独立打开</span></button>

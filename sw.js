@@ -1,5 +1,5 @@
-const version='manjuan-air-v1.0.1';
-const files=['index.html','style.css','main.js','reader.js','storage.js','sample.pdf','lib/pdf.js','lib/worker.js','lib/assets.json','cat.svg','icon.svg','icon.png','app.webmanifest'];
+const version='manjuan-air-v1.1.0';
+const files=['index.html','style.css','main.js','folders.js','reader.js','storage.js','sample.pdf','lib/pdf.js','lib/worker.js','lib/assets.json','cat.svg','icon.svg','icon.png','app.webmanifest'];
 const url=f=>new URL(f,self.registration.scope).href;
 async function prepare(){
  const cache=await caches.open(version);
@@ -10,7 +10,7 @@ async function prepare(){
    if(await cache.match(url(f)))continue;
    for(let attempt=0;attempt<2;attempt++){
     try{
-     const response=await fetch(url(f),{cache:'no-store',credentials:'same-origin'});
+     const response=await fetch(url(f)+'?v='+version,{cache:'no-store',credentials:'same-origin'});
      if(!response.ok || response.redirected || (f!=='index.html'&&response.headers.get('content-type')?.includes('text/html')))throw Error(f);
      await cache.put(url(f),response);
      break;
