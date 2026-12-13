@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf9f6"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="漫卷"><link rel="apple-touch-icon" href="./icon.png"><link rel="icon" href="./icon.svg">
+<link rel="manifest" href="./app.webmanifest"><link rel="stylesheet" href="./style.css"><title>漫卷 · 本地漫画书架</title></head>
+<body>
+<main id="home">
+<header><img src="icon.svg" width="40" alt="">漫卷<div class="spacer"></div>
+<button id="state"><i></i><span>检查离线包</span></button><button id="manage" data-icon="settings" aria-label="设置与备份"></button></header>
+<div class="wrap">
+<div class="heading"><h1>我的书架</h1><small id="count"></small><div class="spacer"></div>
+<button id="searchBtn" data-icon="search" aria-label="搜索" hidden></button>
+<button class="primary import" id="topAdd" data-icon="plus" hidden>导入 PDF</button></div>
+<input type="search" id="search" placeholder="输入漫画名称" hidden>
+<section id="hero">
+<div class="sun"></div><div class="dots"></div>
+<svg class="hills" viewBox="0 0 1000 170" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffc292" d="M0 90Q80 60 220 128T550 80T800 93Q874 125 1000 24V170H0"/><path fill="#ff9866" d="M0 120Q122 87 293 149Q424 169 551 119T826 126Q917 86 1000 87V170H0"/></svg>
+<img id="cat" src="./cat.svg" alt="捧着漫画的黑猫">
+<div class="intro"><h2>从第一本漫画开始</h2><p>导入 PDF，随时从上次的位置继续。</p>
+<button class="primary import" data-icon="plus">导入 PDF</button>
+<button id="sample" data-icon="book">试读示例</button></div>
+</section>
+<section id="resume" hidden></section>
+<div class="heading secondary" id="sortBar" hidden><h2>全部漫画</h2><div class="spacer"></div><button id="order" data-icon="sort">最近阅读</button></div>
+<section id="books"></section>
+<section id="tutorial"><h2>使用指南</h2><div class="tips">
+<button id="install" data-icon="tablet"><b>装到主屏幕</b><span>在 iPad 上独立打开</span></button>
+<button id="wechat" data-icon="file"><b>从微信导入</b><span>将 PDF 保存到「文件」</span></button>
+<button id="offline" data-icon="cloud"><b>离线阅读</b><span>检查缓存与本机存储</span></button>
+</div></section>
+</div></main>
+<section id="reader" hidden>
+<div id="view"><div id="strip"></div></div>
+<div id="bar"><button data-icon="back" id="back">书架</button><strong id="title"></strong><button id="prefs" data-icon="settings" aria-label="阅读设置"></button></div>
+<div id="target" hidden></div>
+<div id="dock"><div class="rail"><button id="prev" data-icon="prev" aria-label="上一页"></button><input type="range" min="1" id="slider" aria-label="阅读进度"><button id="next" data-icon="next" aria-label="下一页"></button></div>
+<div class="tools"><button id="number"></button><div class="spacer"></div><button id="minus" data-icon="minus" aria-label="缩小"></button><button id="scale">100%</button><button id="plus" data-icon="plus" aria-label="放大"></button><div class="spacer"></div><button id="mode">自动</button></div></div>
+</section>
+<input hidden type="file" accept=".pdf,application/pdf" multiple id="files">
+<input hidden type="file" accept=".json,application/json" id="backup">
+<dialog id="modal"><div class="heading"><h2></h2><button data-icon="close" aria-label="关闭"></button></div><div id="content"></div></dialog>
+<div id="busy" hidden role="status"><div><i></i><span></span></div></div><div id="toast" hidden role="status"></div>
+<noscript>请开启 JavaScript 后使用漫卷。</noscript>
+<script type="module" src="./main.js"></script></body></html>
+
+
